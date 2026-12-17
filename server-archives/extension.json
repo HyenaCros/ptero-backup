@@ -1,0 +1,44 @@
+{
+    "id": "server-archives",
+    "name": "Server Archives",
+    "version": "0.1.4",
+    "requires": {
+        "panel": "^2.0.0-dev",
+        "sdk": "2.0.0",
+        "php": "^8.4"
+    },
+    "description": "Independent encrypted local server snapshots.",
+    "author": "Server Archives contributors",
+    "provider": "ServerArchives\\Provider",
+    "autoload": {
+        "ServerArchives\\": "src"
+    },
+    "ui": {
+        "entry": "dist/client.js",
+        "mode": "native",
+        "prefix": "sar",
+        "screens": [
+            {
+                "id": "catalog",
+                "area": "admin",
+                "path": "server-archives",
+                "nav": {
+                    "label": "Server Archives",
+                    "icon": "puzzle"
+                }
+            },
+            {
+                "id": "archives",
+                "area": "server",
+                "path": "archives",
+                "permission": [
+                    "ext.server-archives.view"
+                ],
+                "nav": {
+                    "label": "Archives",
+                    "icon": "puzzle"
+                }
+            }
+        ]
+    }
+}
